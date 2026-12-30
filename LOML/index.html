@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, NABEEHA ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at bottom, #1b1035 0%, #090616 70%, #030108 100%);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    canvas#fireworks {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Floating Petals */
+    .falling-petals {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .falling-petal {
+      position: absolute;
+      top: -30px;
+      width: 14px;
+      height: 20px;
+      background: linear-gradient(135deg, #ff3e7f, #ff9ebb);
+      border-radius: 60% 40% 70% 30% / 60% 30% 70% 40%;
+      opacity: 0.75;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% {
+        transform: translateY(105vh) rotate(360deg) translateX(60px);
+        opacity: 0;
+      }
+    }
+
+    /* Intro Screen with Moveable Cute Cat */
+    .intro-screen {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  top 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  opacity 0.8s ease,
+                  transform 0.8s ease;
+    }
+
+    .intro-screen.hidden {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.85);
+      pointer-events: none;
+    }
+
+    .cute-cat-wrapper {
+      margin-bottom: 18px;
+      animation: catFloat 2.4s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    @keyframes catFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-14px) rotate(2deg); }
+    }
+
+    .cat-ear-left {
+      transform-origin: 45px 45px;
+      animation: earTwitch 3s ease-in-out infinite;
+    }
+
+    .cat-ear-right {
+      transform-origin: 115px 45px;
+      animation: earTwitch 3s ease-in-out infinite 0.4s;
+    }
+
+    @keyframes earTwitch {
+      0%, 88%, 100% { transform: rotate(0deg); }
+      92% { transform: rotate(-10deg); }
+      96% { transform: rotate(6deg); }
+    }
+
+    .cat-tail {
+      transform-origin: 125px 125px;
+      animation: tailWag 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes tailWag {
+      0% { transform: rotate(-12deg); }
+      100% { transform: rotate(18deg); }
+    }
+
+    .cat-heart {
+      transform-origin: 80px 118px;
+      animation: heartBeat 1.2s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .open-btn {
+      padding: 16px 42px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: linear-gradient(135deg, #ff2a6d, #ff6b9d);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 25px rgba(255, 42, 109, 0.7);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: btnBounce 2s ease-in-out infinite;
+    }
+
+    .open-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 40px rgba(255, 42, 109, 0.95);
+    }
+
+    @keyframes btnBounce {
+      0%, 100% { transform: translateY(0); box-shadow: 0 0 20px rgba(255, 42, 109, 0.6); }
+      50% { transform: translateY(-5px); box-shadow: 0 0 38px rgba(255, 42, 109, 0.95); }
+    }
+
+    /* Main Surprise Card */
+    .card {
+      position: relative;
+      z-index: 6;
+      max-width: 600px;
+      width: 92%;
+      max-height: 76vh;
+      overflow-y: auto;
+      padding: 34px 28px;
+      text-align: center;
+      background: rgba(20, 8, 28, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 105, 150, 0.3);
+      border-radius: 24px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      transition: all 1.2s ease;
+      pointer-events: none;
+      margin-bottom: 40px;
+    }
+
+    .card::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .card::-webkit-scrollbar-thumb {
+      background: rgba(255, 75, 139, 0.5);
+      border-radius: 10px;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(-10px) scale(1);
+      pointer-events: auto;
+    }
+
+    .year-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 30px;
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: #ffd700;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .card h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      background: linear-gradient(to right, #ff758c, #fecfef, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .card h1 .heart-emoji {
+      -webkit-text-fill-color: initial;
+      background: none;
+    }
+
+    .message-body {
+      text-align: left;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #f6eaff;
+      font-weight: 300;
+    }
+
+    .message-body p {
+      margin-bottom: 14px;
+    }
+
+    .message-body strong {
+      font-weight: 600;
+      color: #ffd1e3;
+    }
+
+    .signature {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #ff85a2;
+      font-weight: 600;
+    }
+
+    /* Original Moveable Blooming Flowers */
+    .garden {
+      position: fixed;
+      bottom: -10px;
+      left: -2%;
+      width: 104%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.5s ease 0.4s;
+    }
+
+    .garden.bloom {
+      opacity: 1;
+    }
+
+    .flower {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: bottom center;
+      animation: sway var(--sway-dur, 3.6s) ease-in-out infinite alternate;
+      animation-delay: var(--sway-delay, 0s);
+    }
+
+    @keyframes sway {
+      0% { transform: rotate(-7deg) translateY(0); }
+      50% { transform: rotate(0deg) translateY(-5px); }
+      100% { transform: rotate(7deg) translateY(0); }
+    }
+
+    .petals {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      transform: scale(0);
+      transition: transform 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .garden.bloom .petals {
+      transform: scale(var(--flower-scale, 1));
+    }
+
+    .petal {
+      position: absolute;
+      width: 28px;
+      height: 40px;
+      background: linear-gradient(to top, #ff3e7f, #ff9ebb);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      top: 10px;
+      left: 16px;
+      transform-origin: bottom center;
+      box-shadow: 0 0 15px rgba(255, 62, 127, 0.5);
+    }
+
+    .petal:nth-child(1) { transform: rotate(0deg) translateY(-14px); }
+    .petal:nth-child(2) { transform: rotate(60deg) translateY(-14px); }
+    .petal:nth-child(3) { transform: rotate(120deg) translateY(-14px); }
+    .petal:nth-child(4) { transform: rotate(180deg) translateY(-14px); }
+    .petal:nth-child(5) { transform: rotate(240deg) translateY(-14px); }
+    .petal:nth-child(6) { transform: rotate(300deg) translateY(-14px); }
+
+    .center {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle, #fff3b0, #ffd700);
+      border-radius: 50%;
+      top: 21px;
+      left: 21px;
+      box-shadow: 0 0 15px #ffd700;
+      z-index: 2;
+    }
+
+    .stem {
+      width: 5px;
+      height: 0;
+      background: linear-gradient(to top, #145a32, #2ecc71);
+      border-radius: 4px;
+      transition: height 1.2s ease;
+    }
+
+    .garden.bloom .stem {
+      height: var(--stem-h, 130px);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fireworks"></canvas>
+  <div class="falling-petals" id="fallingPetals"></div>
+
+  <!-- Step 1: Moveable Cute Cat + Open This -->
+  <div class="intro-screen" id="intro">
+    <div class="cute-cat-wrapper" onclick="handleIntroClick()">
+      <svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="cat-tail" d="M122 126 C148 122, 152 94, 136 86" stroke="#fff3f7" stroke-width="10" stroke-linecap="round"/>
+        <ellipse cx="80" cy="118" rx="44" ry="34" fill="#fff3f7"/>
+        <g class="cat-ear-left">
+          <path d="M38 56 L30 22 L62 40 Z" fill="#fff3f7"/>
+          <path d="M40 50 L35 30 L55 41 Z" fill="#ff9ebb"/>
+        </g>
+        <g class="cat-ear-right">
+          <path d="M122 56 L130 22 L98 40 Z" fill="#fff3f7"/>
+          <path d="M120 50 L125 30 L105 41 Z" fill="#ff9ebb"/>
+        </g>
+        <ellipse cx="80" cy="68" rx="46" ry="38" fill="#fff3f7"/>
+        <circle cx="62" cy="66" r="6.5" fill="#2b192e"/>
+        <circle cx="60" cy="64" r="2.2" fill="#ffffff"/>
+        <circle cx="98" cy="66" r="6.5" fill="#2b192e"/>
+        <circle cx="96" cy="64" r="2.2" fill="#ffffff"/>
+        <ellipse cx="50" cy="75" rx="7" ry="4" fill="#ff8fb1" opacity="0.65"/>
+        <ellipse cx="110" cy="75" rx="7" ry="4" fill="#ff8fb1" opacity="0.65"/>
+        <polygon points="77,73 83,73 80,77" fill="#ff5c8a"/>
+        <path d="M74 79 Q77 83 80 78 Q83 83 86 79" stroke="#2b192e" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <line x1="34" y1="68" x2="48" y2="70" stroke="#c9a7b8" stroke-width="2" stroke-linecap="round"/>
+        <line x1="34" y1="76" x2="48" y2="75" stroke="#c9a7b8" stroke-width="2" stroke-linecap="round"/>
+        <line x1="126" y1="68" x2="112" y2="70" stroke="#c9a7b8" stroke-width="2" stroke-linecap="round"/>
+        <line x1="126" y1="76" x2="112" y2="75" stroke="#c9a7b8" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="58" cy="116" rx="11" ry="8" fill="#ffe0eb"/>
+        <ellipse cx="102" cy="116" rx="11" ry="8" fill="#ffe0eb"/>
+        <path class="cat-heart" d="M80 132 C80 132 62 120 62 109 C62 103 67 99 73 101 C77 102 80 106 80 106 C80 106 83 102 87 101 C93 99 98 103 98 109 C98 120 80 132 80 132 Z" fill="#ff2a6d"/>
+      </svg>
+    </div>
+    <button class="open-btn" id="openBtn" onclick="handleIntroClick()">Open this 🐱❤️</button>
+  </div>
+
+  <!-- Step 2: Message Card -->
+  <div class="card" id="card">
+    <div class="year-badge">HAPPY NEW YEAR 2027</div>
+    <h1>NABEEHA <span class="heart-emoji">❤️</span></h1>
+    <div class="message-body">
+      <p>Happy New Year 2027, my love, my Nabeeha! ❤️😘💋</p>
+      <p>Another year begins, and I just want you to know how grateful I am to have you in my life. We've had beautiful moments, difficult days, and fights, but we're still together, and that means so much to me. ❤️🫂</p>
+      <p>I also want to say I'm truly sorry for the times I've hurt you, made you upset, or let our arguments get in the way of our happiness. I know we haven't had the easiest days recently, and maybe sometimes we both fail to understand each other. I hope you can forgive me for my shortcomings. 🥺❤️ I am extremely sorry for any pain I've ever caused you. I wish I could hold you close, kiss your forehead, and tell you how much you mean to me. 😘💋💋 I hope this year brings you endless happiness and everything your heart wishes for. Please keep smiling, my princess. 🥹❤️ You're my favourite person, my safe place, and my love. I love you more than words can ever explain. 😚💗</p>
+      <p>Here's to another year of us, my loml. And here's to our 5 years together! Five years of us, and I still want a lifetime more with you. ❤️🫂💋</p>
+      <p><strong>Happy New Year, baby. I love you so, so much. Sending you a million kisses. 😘😘😘💋💋💋❤️❤️</strong></p>
+      <div class="signature">
+        Only yours,<br>
+        YOUR MILON. ❤️💋😘
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Original Moveable Blooming Flowers -->
+  <div class="garden" id="garden"></div>
+
+  <script>
+    // Playful 2-time dodge before opening on the 3rd click
+    let clickCount = 0;
+    const dodgePositions = [
+      { left: '25%', top: '32%' },
+      { left: '75%', top: '65%' }
+    ];
+
+    function handleIntroClick() {
+      const intro = document.getElementById('intro');
+      const btn = document.getElementById('openBtn');
+
+      if (clickCount < 2) {
+        const pos = dodgePositions[clickCount];
+        intro.style.left = pos.left;
+        intro.style.top = pos.top;
+
+        if (clickCount === 0) {
+          btn.textContent = 'Catch me! 😜🐱';
+        } else {
+          btn.textContent = 'Okay, last try! ❤️';
+        }
+        clickCount++;
+      } else {
+        openSurprise();
+      }
+    }
+
+    // Build a full garden of 11 original moveable flowers
+    const garden = document.getElementById('garden');
+    const flowerConfigs = [
+      { h: 115, scale: 0.85, dur: 3.2, delay: 0.1 },
+      { h: 165, scale: 1.1, dur: 3.8, delay: 0.4 },
+      { h: 130, scale: 0.9, dur: 3.4, delay: 0.8 },
+      { h: 185, scale: 1.2, dur: 4.1, delay: 0.2 },
+      { h: 120, scale: 0.85, dur: 3.0, delay: 0.6 },
+      { h: 155, scale: 1.05, dur: 3.6, delay: 0.3 },
+      { h: 175, scale: 1.15, dur: 4.0, delay: 0.9 },
+      { h: 125, scale: 0.9, dur: 3.3, delay: 0.5 },
+      { h: 190, scale: 1.18, dur: 3.9, delay: 0.15 },
+      { h: 145, scale: 1.0, dur: 3.5, delay: 0.7 },
+      { h: 110, scale: 0.85, dur: 3.1, delay: 0.35 }
+    ];
+
+    flowerConfigs.forEach(cfg => {
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.style.setProperty('--stem-h', `${cfg.h}px`);
+      flower.style.setProperty('--flower-scale', cfg.scale);
+      flower.style.setProperty('--sway-dur', `${cfg.dur}s`);
+      flower.style.setProperty('--sway-delay', `${cfg.delay}s`);
+      flower.innerHTML = `
+        <div class="petals">
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="center"></div>
+        </div>
+        <div class="stem"></div>
+      `;
+      garden.appendChild(flower);
+    });
+
+    // Floating Petals
+    function startFallingPetals() {
+      const container = document.getElementById('fallingPetals');
+      for (let i = 0; i < 24; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'falling-petal';
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.animationDuration = `${Math.random() * 5 + 5}s`;
+        petal.style.animationDelay = `${Math.random() * 5}s`;
+        petal.style.transform = `scale(${Math.random() * 0.6 + 0.6})`;
+        container.appendChild(petal);
+      }
+    }
+
+    // Heavy Fireworks Engine
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let fireworksActive = false;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function createFirework(x, y) {
+      const colors = ['#ff2a6d', '#ffd700', '#00f2fe', '#ff758c', '#c471ed', '#ff9a9e', '#ffffff'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const count = 65;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.15);
+        const speed = Math.random() * 5.2 + 1.5;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.012 + 0.01,
+          size: Math.random() * 2.5 + 1.5,
+          color
+        });
+      }
+    }
+
+    function launchRandomBurst() {
+      const x = Math.random() * window.innerWidth * 0.85 + window.innerWidth * 0.075;
+      const y = Math.random() * window.innerHeight * 0.5 + 40;
+      createFirework(x, y);
+    }
+
+    function animate() {
+      ctx.fillStyle = 'rgba(9, 6, 22, 0.22)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.alpha -= p.decay;
+
+        ctx.globalAlpha = Math.max(p.alpha, 0);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.alpha <= 0) particles.splice(i, 1);
+      }
+
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    function openSurprise() {
+      document.getElementById('intro').classList.add('hidden');
+      document.getElementById('card').classList.add('show');
+      document.getElementById('garden').classList.add('bloom');
+      startFallingPetals();
+
+      if (!fireworksActive) {
+        fireworksActive = true;
+        launchRandomBurst();
+        setTimeout(launchRandomBurst, 200);
+        setTimeout(launchRandomBurst, 400);
+
+        setInterval(() => {
+          launchRandomBurst();
+          if (Math.random() > 0.45) {
+            setTimeout(launchRandomBurst, 220);
+          }
+        }, 650);
+      }
+    }
+  </script>
+</body>
+</html>
